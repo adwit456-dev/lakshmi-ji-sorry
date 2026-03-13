@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meri Lakshmi Ji ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:#0f0f1a;
+color:white;
+font-family:Arial, sans-serif;
+text-align:center;
+overflow-x:hidden;
+}
+
+.container{
+margin-top:70px;
+padding:20px;
+}
+
+h1{
+font-size:30px;
+}
+
+button{
+padding:12px 22px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+#message{
+margin-top:25px;
+font-size:20px;
+display:none;
+max-width:500px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+/* popup */
+
+.popup{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+max-width:350px;
+font-size:18px;
+}
+
+.close{
+margin-top:15px;
+background:#ff4d6d;
+color:white;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+<h1 id="type"></h1>
+
+<p id="counter"></p>
+
+<button onclick="showMsg()">Aap buri nahi ho ❤️</button>
+
+<div id="message">
+
+<p>
+Meri pyari Lakshmi ji ❤️  
+Aap bilkul bhi buri nahi ho.  
+Galti meri thi jo maine zid ki.
+
+Aap meri izzat ho, meri khushi ho  
+aur meri zindagi ki sabse pyari insaan ho.
+
+Aap jaisi ho waise hi mere liye perfect ho.
+
+Please roiyega mat.  
+Aapki muskurahat hi meri duniya hai.
+
+Main aapse bahut zyada pyaar karta hu. ❤️
+</p>
+
+<button onclick="openLetter()">Love Letter 💌</button>
+
+</div>
+
+<h2>Kya aap mujhe maaf karengi? 🥺</h2>
+
+<button onclick="yes()">Haan ❤️</button>
+<button onclick="move(this)">Nahi 😜</button>
+
+</div>
+
+
+<!-- LOVE LETTER POPUP -->
+
+<div class="popup" id="popup">
+<div class="popup-content">
+
+<h3>Ek Dil Se Letter ❤️</h3>
+
+<p>
+Lakshmi ji,
+
+Maine aapko rula diya…
+aur isse badi galti meri zindagi me
+shayad koi nahi ho sakti.
+
+Main sach me gadha hu jo maine
+aisi zid ki aur aapko hurt kiya.
+
+Aap meri izzat ho, meri khushi ho,
+aur meri zindagi ki sabse pyari insaan ho.
+
+Main aapki kasam khata hu,
+main kabhi aapse aisi zid nahi karunga
+jo aapko takleef de.
+
+Bas ek baat...
+roiyega mat.
+
+Aapki muskurahat hi meri duniya hai. ❤️
+</p>
+
+<button class="close" onclick="closeLetter()">Close</button>
+
+</div>
+</div>
+
+
+<script>
+
+/* TYPEWRITER */
+
+let text="Sorry Meri Lakshmi Ji ❤️";
+let i=0;
+
+function typing(){
+if(i<text.length){
+document.getElementById("type").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,80);
+}
+}
+typing();
+
+
+/* SHOW MESSAGE */
+
+function showMsg(){
+document.getElementById("message").style.display="block";
+}
+
+
+/* NO BUTTON RUN */
+
+function move(btn){
+btn.style.position="absolute";
+btn.style.top=Math.random()*400+"px";
+btn.style.left=Math.random()*300+"px";
+}
+
+
+/* YES BUTTON */
+
+function yes(){
+alert("Mujhe pata tha meri Lakshmi ji mujhe maaf kar dengi ❤️");
+}
+
+
+/* POPUP */
+
+function openLetter(){
+document.getElementById("popup").style.display="flex";
+}
+
+function closeLetter(){
+document.getElementById("popup").style.display="none";
+}
+
+
+/* HEARTS RAIN */
+
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},400);
+
+
+/* LOVE COUNTER */
+
+let start=new Date("2024-01-01");
+
+setInterval(()=>{
+
+let now=new Date();
+let diff=now-start;
+let days=Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("counter").innerHTML=
+"Main aapse "+days+" din se pyaar karta hu ❤️";
+
+},1000);
+
+
+/* SIMPLE FIREWORKS */
+
+let canvas=document.getElementById("fireworks");
+let ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+function firework(){
+
+let x=Math.random()*canvas.width;
+let y=Math.random()*canvas.height/2;
+
+for(let i=0;i<30;i++){
+
+ctx.beginPath();
+ctx.arc(x+Math.random()*50-25,y+Math.random()*50-25,2,0,Math.PI*2);
+ctx.fillStyle="white";
+ctx.fill();
+
+}
+
+}
+
+setInterval(firework,800);
+
+</script>
+
+</body>
+  </html>
